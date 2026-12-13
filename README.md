@@ -39,7 +39,7 @@ It combines two earlier content types into one:
 ### Details
 
 - Machine name: `H5P.SpacesMarksAndCapitals`
-- Version: 1.0.4
+- Version: 1.0.5
 - Core API: 1.24
 - Embed type: iframe
 - Dependencies: H5P core only (`H5P.EventDispatcher`)
@@ -89,7 +89,7 @@ See ühendab kaks varasemat sisutüüpi:
 ### Üksikasjad
 
 - Masinanimi: `H5P.SpacesMarksAndCapitals`
-- Versioon: 1.0.4
+- Versioon: 1.0.5
 - Core API: 1.24
 - Embed-tüüp: iframe
 - Sõltuvused: ainult H5P core (`H5P.EventDispatcher`)
