@@ -1,0 +1,514 @@
+.h5p-spaces-marks-and-capitals {
+  box-sizing: border-box;
+  font-family: "Open Sans", Arial, sans-serif;
+  line-height: 1.5;
+  padding: 1em;
+}
+
+.h5p-spaces-marks-and-capitals *,
+.h5p-spaces-marks-and-capitals *::before,
+.h5p-spaces-marks-and-capitals *::after {
+  box-sizing: border-box;
+}
+
+.h5p-spaces-marks-and-capitals-task {
+  margin: 0 0 1em;
+  font-size: 1.125em;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--h5p-theme-text-primary, inherit);
+}
+
+.h5p-spaces-marks-and-capitals-task > p {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.h5p-spaces-marks-and-capitals-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin: 0 0 1em 0;
+}
+
+.h5p-spaces-marks-and-capitals-toolbar-label {
+  font-weight: 600;
+  margin-right: 0.25em;
+}
+
+.h5p-spaces-marks-and-capitals-control {
+  border: 1px solid #777;
+  border-radius: 0.35em;
+  cursor: pointer;
+  font: inherit;
+  min-height: 2.1em;
+  padding: 0.35em 0.65em;
+}
+
+.h5p-spaces-marks-and-capitals-symbol-button.is-selected {
+  outline: 3px solid rgba(0, 0, 0, 0.25);
+}
+
+.h5p-spaces-marks-and-capitals-sentences {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.h5p-spaces-marks-and-capitals-sentence {
+  border: 1px solid #d0d0d0;
+  border-radius: 0.4em;
+  padding: 0.8em;
+}
+
+.h5p-spaces-marks-and-capitals-sentence-label {
+  font-weight: 600;
+  margin-bottom: 0.4em;
+}
+
+.h5p-spaces-marks-and-capitals-answer-instruction {
+  font-weight: 600;
+  margin-bottom: 0.4em;
+}
+
+.h5p-spaces-marks-and-capitals-answer-instruction:empty {
+  display: none;
+}
+
+.h5p-spaces-marks-and-capitals-line {
+  display: block;
+  font-size: 1.25em;
+  line-height: 2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.h5p-spaces-marks-and-capitals-char {
+  background: transparent;
+  border: 0;
+  border-radius: 0.15em;
+  color: inherit;
+  cursor: pointer;
+  display: inline;
+  font: inherit;
+  line-height: inherit;
+  margin: 0 0.075em 0 0;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+.h5p-spaces-marks-and-capitals-letter:hover,
+.h5p-spaces-marks-and-capitals-letter:focus {
+  outline: 1px dotted currentColor;
+  outline-offset: 0.05em;
+}
+
+/* Tähe suuruse olekud (värvid nagu H5P.CapitalLetters'is). */
+.h5p-spaces-marks-and-capitals-letter.is-selected {
+  background: #f7fbff;
+  box-shadow: inset 0 0 0 1px #9cc4e4;
+}
+
+.h5p-spaces-marks-and-capitals-letter.is-wrong,
+.h5p-spaces-marks-and-capitals-letter.is-missing {
+  /* Ühine taustakõrgus sümbolite ja tühikutega: 5/6 rea kõrgusest. */
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 8.333%,
+    var(--h5p-spaces-marks-and-capitals-letter-color) 8.333%,
+    var(--h5p-spaces-marks-and-capitals-letter-color) 91.667%,
+    transparent 91.667%,
+    transparent 100%
+  );
+  box-shadow: none;
+  color: #000;
+  position: relative;
+}
+
+.h5p-spaces-marks-and-capitals-letter.is-wrong::after,
+.h5p-spaces-marks-and-capitals-letter.is-missing::after {
+  border: 1px solid var(--h5p-spaces-marks-and-capitals-letter-border);
+  border-radius: 0.15em;
+  bottom: 8.333%;
+  content: "";
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 8.333%;
+}
+
+.h5p-spaces-marks-and-capitals-letter.is-wrong {
+  --h5p-spaces-marks-and-capitals-letter-color: #ffb3b3;
+  --h5p-spaces-marks-and-capitals-letter-border: #d64a4a;
+}
+
+.h5p-spaces-marks-and-capitals-letter.is-missing {
+  --h5p-spaces-marks-and-capitals-letter-color: #ffd59e;
+  --h5p-spaces-marks-and-capitals-letter-border: #d98300;
+  font-weight: 700;
+}
+
+/* Kitsas klõpsuala märgi järel; avab lünga. Negatiivne veeris hoiab tähtede vahe väikese. */
+.h5p-spaces-marks-and-capitals-gap-zone {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0.1em;
+  cursor: text;
+  display: inline-block;
+  height: 1.2em;
+  margin: 0 -0.09em;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  position: relative;
+  vertical-align: middle;
+  width: 0.26em;
+  z-index: 1;
+}
+
+.h5p-spaces-marks-and-capitals-gap-zone:hover,
+.h5p-spaces-marks-and-capitals-gap-zone:focus {
+  background: #dff3ff;
+  outline: none;
+}
+
+.h5p-spaces-marks-and-capitals-gap-zone:hover::after,
+.h5p-spaces-marks-and-capitals-gap-zone:focus::after {
+  background: #1a73d9;
+  bottom: 10%;
+  content: "";
+  left: 50%;
+  margin-left: -1px;
+  position: absolute;
+  top: 10%;
+  width: 2px;
+}
+
+.h5p-spaces-marks-and-capitals-gap-wrap {
+  display: inline;
+  white-space: pre;
+}
+
+.h5p-spaces-marks-and-capitals-gap-wrap[hidden] {
+  display: none;
+}
+
+.h5p-spaces-marks-and-capitals-gap {
+  background: #dff3ff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  display: inline-block;
+  font: inherit;
+  line-height: 1.2;
+  margin: 0;
+  min-height: 1.2em;
+  min-width: 0.6em;
+  outline: none;
+  padding: 0.04em 0.04em;
+  text-align: left;
+  vertical-align: baseline;
+  width: auto;
+}
+
+.h5p-spaces-marks-and-capitals-gap[hidden] {
+  display: none;
+}
+
+.h5p-spaces-marks-and-capitals-gap.has-value {
+  min-width: 0.65em;
+}
+
+.h5p-spaces-marks-and-capitals-gap:focus {
+  background: #dff3ff;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+.h5p-spaces-marks-and-capitals-gap-result {
+  display: inline;
+  white-space: pre;
+}
+
+.h5p-spaces-marks-and-capitals-gap-result[hidden] {
+  display: none;
+}
+
+.h5p-spaces-marks-and-capitals-result-plain {
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+  white-space: pre;
+}
+
+.h5p-spaces-marks-and-capitals-extra-space,
+.h5p-spaces-marks-and-capitals-missing-space,
+.h5p-spaces-marks-and-capitals-extra-punctuation,
+.h5p-spaces-marks-and-capitals-missing-punctuation {
+  --h5p-spaces-marks-and-capitals-mark-color: transparent;
+  /* Ühine taustakõrgus tähtedega: 5/6 rea kõrgusest. */
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 8.333%,
+    var(--h5p-spaces-marks-and-capitals-mark-color) 8.333%,
+    var(--h5p-spaces-marks-and-capitals-mark-color) 91.667%,
+    transparent 91.667%,
+    transparent 100%
+  );
+  border: 0;
+  outline: 0;
+}
+
+.h5p-spaces-marks-and-capitals-extra-space,
+.h5p-spaces-marks-and-capitals-missing-space {
+  display: inline-block;
+  min-width: 0.45em;
+  white-space: pre;
+}
+
+.h5p-spaces-marks-and-capitals-extra-space,
+.h5p-spaces-marks-and-capitals-extra-punctuation {
+  --h5p-spaces-marks-and-capitals-mark-color: #ffb3b3;
+}
+
+.h5p-spaces-marks-and-capitals-missing-space,
+.h5p-spaces-marks-and-capitals-missing-punctuation {
+  --h5p-spaces-marks-and-capitals-mark-color: #ffd59e;
+}
+
+.h5p-spaces-marks-and-capitals-extra-punctuation,
+.h5p-spaces-marks-and-capitals-missing-punctuation {
+  color: #000;
+  display: inline-block;
+  font-weight: 700;
+  line-height: inherit;
+  padding: 0 0.05em;
+  vertical-align: baseline;
+}
+
+.h5p-spaces-marks-and-capitals-solution {
+  border-top: 1px solid #e1e1e1;
+  margin-top: 0.75em;
+  padding-top: 0.75em;
+}
+
+.h5p-spaces-marks-and-capitals-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.h5p-spaces-marks-and-capitals-controls .h5p-spaces-marks-and-capitals-control[hidden] {
+  display: none !important;
+}
+
+.h5p-spaces-marks-and-capitals-controls .h5p-spaces-marks-and-capitals-control.h5p-spaces-marks-and-capitals-check,
+.h5p-spaces-marks-and-capitals-controls .h5p-spaces-marks-and-capitals-control.h5p-spaces-marks-and-capitals-retry {
+  display: inline-block;
+  border: 0;
+  border-radius: 0.25em;
+  background: #1a73d9;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+  min-height: 0;
+  padding: 0.5em 1.25em;
+  text-decoration: none;
+  box-shadow: inset 0 -0.125em 0 rgba(0, 0, 0, 0.25);
+}
+
+.h5p-spaces-marks-and-capitals-controls .h5p-spaces-marks-and-capitals-control.h5p-spaces-marks-and-capitals-check:hover,
+.h5p-spaces-marks-and-capitals-controls .h5p-spaces-marks-and-capitals-control.h5p-spaces-marks-and-capitals-check:focus,
+.h5p-spaces-marks-and-capitals-controls .h5p-spaces-marks-and-capitals-control.h5p-spaces-marks-and-capitals-retry:hover,
+.h5p-spaces-marks-and-capitals-controls .h5p-spaces-marks-and-capitals-control.h5p-spaces-marks-and-capitals-retry:focus {
+  background: #1356a3;
+  color: #fff;
+  outline: 2px solid #1356a3;
+  outline-offset: 2px;
+}
+
+.h5p-spaces-marks-and-capitals-controls .h5p-spaces-marks-and-capitals-control.h5p-spaces-marks-and-capitals-check:active,
+.h5p-spaces-marks-and-capitals-controls .h5p-spaces-marks-and-capitals-control.h5p-spaces-marks-and-capitals-retry:active {
+  box-shadow: inset 0 0.125em 0 rgba(0, 0, 0, 0.25);
+  transform: translateY(1px);
+}
+
+.h5p-spaces-marks-and-capitals-control:disabled,
+.h5p-spaces-marks-and-capitals-symbol-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.h5p-spaces-marks-and-capitals-feedback {
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  font-weight: inherit;
+  margin-top: 1rem;
+  padding: 0.75rem;
+}
+
+.h5p-spaces-marks-and-capitals-feedback:empty {
+  display: none;
+}
+
+.h5p-spaces-marks-and-capitals-feedback-success {
+  background: #f0fff4;
+  border-color: #7bc47f;
+}
+
+.h5p-spaces-marks-and-capitals-feedback-failure {
+  background: #fff5f5;
+  border-color: #f2a6a6;
+}
+
+.h5p-spaces-marks-and-capitals-result-score {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.h5p-spaces-marks-and-capitals-result-score:last-child {
+  margin-bottom: 0;
+}
+
+.h5p-spaces-marks-and-capitals-result-details {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.h5p-spaces-marks-and-capitals-result-detail,
+.h5p-correct-errors-result-detail-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #000;
+}
+
+.h5p-spaces-marks-and-capitals-result-count,
+.h5p-correct-errors-feedback-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.8em;
+  min-height: 1.7em;
+  padding: 0.05em 0.45em;
+  border-radius: 0.25em;
+  border: 1px dashed #9cc4e4;
+  box-shadow: none;
+  color: #000;
+  line-height: 1.4;
+  text-align: center;
+  font-weight: 700;
+}
+
+.h5p-spaces-marks-and-capitals-result-count.h5p-spaces-marks-and-capitals-result-count-correct,
+.h5p-correct-errors-feedback-count.h5p-correct-errors-select-correct {
+  background: #f7fbff;
+  border-color: #9cc4e4;
+}
+
+.h5p-spaces-marks-and-capitals-result-count.h5p-spaces-marks-and-capitals-result-count-wrong,
+.h5p-correct-errors-feedback-count.h5p-correct-errors-select-wrong {
+  background: #ffb3b3;
+  border-color: #d64a4a;
+}
+
+.h5p-spaces-marks-and-capitals-result-count.h5p-spaces-marks-and-capitals-result-count-missing,
+.h5p-correct-errors-feedback-count.h5p-correct-errors-select-missing {
+  background: #ffd59e;
+  border-color: #d98300;
+}
+
+.h5p-spaces-marks-and-capitals-empty {
+  padding: 1em;
+}
+
+.h5p-spaces-marks-and-capitals-punctuation-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin: 0 0 0.8em 0;
+}
+
+.h5p-spaces-marks-and-capitals-punctuation-label {
+  font-weight: 600;
+  margin-right: 0.25em;
+}
+
+.h5p-spaces-marks-and-capitals-punctuation-button {
+  min-height: 1.9em;
+  min-width: 1.9em;
+  padding: 0.2em 0.55em;
+}
+
+.h5p-spaces-marks-and-capitals-gap-wrap.is-initial .h5p-spaces-marks-and-capitals-gap {
+  background: transparent;
+  cursor: text;
+  min-width: 1em;
+  padding-left: 0;
+  padding-right: 0;
+  width: 1em;
+}
+
+.h5p-spaces-marks-and-capitals-gap-wrap.is-initial .h5p-spaces-marks-and-capitals-gap:focus,
+.h5p-spaces-marks-and-capitals-gap-wrap.is-initial .h5p-spaces-marks-and-capitals-gap.has-value {
+  background: #dff3ff;
+  padding-left: 0.04em;
+  padding-right: 0.04em;
+}
+
+.h5p-spaces-marks-and-capitals-rewrite-hint {
+  margin: 0.25em 0 0.75em;
+  font-style: italic;
+}
+
+
+.h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-letter,
+.h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-letter:disabled {
+  color: inherit;
+  cursor: default;
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+
+.h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-letter:hover,
+.h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-letter:focus {
+  outline: none;
+}
+
+.h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-gap-zone {
+  cursor: default;
+}
+
+.h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-gap-zone:hover,
+.h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-gap-zone:focus {
+  background: transparent;
+}
+
+.h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-gap-zone:hover::after,
+.h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-gap-zone:focus::after {
+  content: none;
+}
+
+span.h5p-spaces-marks-and-capitals-char {
+  cursor: default;
+}
