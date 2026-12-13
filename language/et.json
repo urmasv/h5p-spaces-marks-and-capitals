@@ -263,12 +263,6 @@
           "label": "Kirjamärginupu ligipääsetavuse silt",
           "default": "Lisa kirjavahemärk: @symbol",
           "description": "Muutuja @symbol asendatakse vastava kirjavahemärgiga."
-        },
-        {
-          "name": "rewriteHint",
-          "type": "text",
-          "label": "Juba sisestatud märkide parandamise juhis",
-          "default": "* Juba sisestatud märke ära paranda, vaid kustuta nad ära ja kirjuta siis uuesti."
         }
       ]
     }

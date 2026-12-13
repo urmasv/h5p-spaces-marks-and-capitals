@@ -6,7 +6,6 @@
       "widget": "html",
       "label": "Instrucciones para el alumnado",
       "importance": "high",
-      "default": "Haz clic en una letra para cambiarla entre minúscula y mayúscula. Haz clic en el área estrecha después del carácter tras el cual se necesita un espacio o un signo. En el campo de entrada creado puedes escribir el signo con el teclado o añadirlo con un botón situado encima del texto.",
       "tags": [
         "p",
         "br",
@@ -264,12 +263,6 @@
           "label": "Etiqueta de accesibilidad del botón de signo",
           "default": "Insertar signo: @symbol",
           "description": "La variable @symbol se sustituye por el signo correspondiente."
-        },
-        {
-          "name": "rewriteHint",
-          "type": "text",
-          "label": "Indicación sobre la corrección de signos ya insertados",
-          "default": "* No corrijas los signos ya insertados; bórralos y escríbelos de nuevo."
         }
       ]
     }

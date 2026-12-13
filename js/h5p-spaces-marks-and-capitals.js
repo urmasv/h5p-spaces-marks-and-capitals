@@ -19,7 +19,6 @@
     insertSpaceAfterLetter: 'Add a space after this character',
     punctuationButtonsLabel: 'Marks',
     punctuationButtonLabel: 'Insert mark: @symbol',
-    rewriteHint: '*Instead of correcting already inserted marks, delete them all and then type them again.',
     letterAriaLabel: 'Letter @letter at position @position',
     selectedAriaLabel: 'Selected letter @letter at position @position'
   };
@@ -106,12 +105,6 @@
     }
     container.appendChild(task);
 
-    if (self.l10n.rewriteHint && self.mode !== 'none') {
-      var rewriteHint = document.createElement('div');
-      rewriteHint.className = 'h5p-spaces-marks-and-capitals-rewrite-hint';
-      rewriteHint.textContent = self.l10n.rewriteHint;
-      container.appendChild(rewriteHint);
-    }
 
     var punctuationToolbar = createPunctuationToolbar(self);
     if (punctuationToolbar) {
@@ -1043,19 +1036,23 @@
     return ch === '“' || ch === '‘';
   }
 
-  function moveMarksBeforeSpaces(chars) {
-    var result = chars.slice();
+  // Töötleb märgiobjekte { ch, index }, et kursori asukohta saaks pärast
+  // ümberjärjestust taastada.
+  function moveMarksBeforeSpaces(items) {
+    var result = items.slice();
     var i;
     var j;
+    var tmp;
 
     for (i = 1; i < result.length; i++) {
-      if (SPACE_TOLERANT_MARKS.indexOf(result[i]) === -1) {
+      if (SPACE_TOLERANT_MARKS.indexOf(result[i].ch) === -1) {
         continue;
       }
       j = i;
-      while (j > 0 && result[j - 1] === ' ') {
+      while (j > 0 && result[j - 1].ch === ' ') {
+        tmp = result[j - 1];
         result[j - 1] = result[j];
-        result[j] = ' ';
+        result[j] = tmp;
         j--;
       }
     }
@@ -1066,7 +1063,16 @@
     var chars;
     var normalSymbols = [];
     var postSpaceOpeners = [];
+    var ordered;
     var rebuilt;
+    var caretIndex;
+    var caret;
+    var i;
+
+    // Kursori asukoht märkides pärast sisu normaliseerimist.
+    if (typeof caretHint === 'number') {
+      caretIndex = toChars(normalizeTypedGap(String(value || '').slice(0, caretHint))).length;
+    }
 
     value = normalizeTypedGap(value);
 
@@ -1086,15 +1092,16 @@
     // need tühiku järele; muidu jäävad need sinna, kuhu vastaja need trükkis
     // (nt eesti „Tere“, -> lünga sisu "“, ").
     var seenSpace = false;
-    chars.forEach(function (ch) {
+    chars.forEach(function (ch, index) {
+      var item = { ch: ch, index: index };
       if (ch === ' ') {
         seenSpace = true;
       }
       if (isPostSpaceOpeningSymbol(ch) && (!isAmbiguousQuote(ch) || seenSpace)) {
-        postSpaceOpeners.push(ch);
+        postSpaceOpeners.push(item);
       }
       else {
-        normalSymbols.push(ch);
+        normalSymbols.push(item);
       }
     });
 
@@ -1107,11 +1114,33 @@
       normalSymbols = moveMarksBeforeSpaces(normalSymbols);
     }
 
-    rebuilt = normalSymbols.join('') + postSpaceOpeners.join('');
+    ordered = normalSymbols.concat(postSpaceOpeners);
+    rebuilt = ordered.map(function (item) {
+      return item.ch;
+    }).join('');
+
+    // Kursor jääb märgi järele, mis oli enne ümberjärjestust vahetult kursori
+    // ees (nt äsja trükitud märk), mitte ei hüppa välja lõppu. Nii saab
+    // vastaja parandada ka välja keskel ja trükkida sinna mitu märki järjest.
+    // Kui kursor oli välja lõpus, jääb see lõppu nagu varem.
+    caret = rebuilt.length;
+    if (typeof caretIndex === 'number' && caretIndex < chars.length) {
+      caret = 0;
+      if (caretIndex > 0) {
+        for (i = 0; i < ordered.length; i++) {
+          if (ordered[i].index === caretIndex - 1) {
+            caret = ordered.slice(0, i + 1).map(function (item) {
+              return item.ch;
+            }).join('').length;
+            break;
+          }
+        }
+      }
+    }
 
     return {
       value: rebuilt,
-      caret: rebuilt.length
+      caret: caret
     };
   }
 
@@ -1398,7 +1427,7 @@
       gap.user += ' ';
     }
 
-    normalized = normalizeGapSymbolOrder(gap.user, gap, gap.user.length);
+    normalized = normalizeGapSymbolOrder(gap.user, gap);
     gap.user = normalized.value;
     gap.caret = normalized.caret;
   }

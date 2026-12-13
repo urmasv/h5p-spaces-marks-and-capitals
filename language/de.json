@@ -6,7 +6,6 @@
       "widget": "html",
       "label": "Anweisung für Lernende",
       "importance": "high",
-      "default": "Klicke auf einen Buchstaben, um zwischen Klein- und Großschreibung zu wechseln. Klicke auf den schmalen Bereich nach dem Zeichen, nach dem ein Leerzeichen oder Zeichen benötigt wird. In das entstandene Eingabefeld kannst du das Zeichen über die Tastatur eingeben oder über eine Schaltfläche oberhalb des Textes einfügen.",
       "tags": [
         "p",
         "br",
@@ -264,12 +263,6 @@
           "label": "Barrierefreiheitsbeschriftung der Zeichenschaltfläche",
           "default": "Zeichen einfügen: @symbol",
           "description": "Die Variable @symbol wird durch das entsprechende Zeichen ersetzt."
-        },
-        {
-          "name": "rewriteHint",
-          "type": "text",
-          "label": "Hinweis zum Korrigieren bereits eingefügter Zeichen",
-          "default": "* Korrigiere bereits eingegebene Zeichen nicht, sondern lösche sie und gib sie dann erneut ein."
         }
       ]
     }

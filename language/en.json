@@ -6,7 +6,6 @@
       "widget": "html",
       "label": "Learner instructions",
       "importance": "high",
-      "default": "Click a letter to change it between lowercase and uppercase. Click the narrow area after the character after which a space or mark is needed. In the created input field you can type the mark from the keyboard or add it using a mark button above the text.",
       "tags": [
         "p",
         "br",
@@ -264,12 +263,6 @@
           "label": "Mark button accessibility label",
           "default": "Insert mark: @symbol",
           "description": "The variable @symbol is replaced with the corresponding mark."
-        },
-        {
-          "name": "rewriteHint",
-          "type": "text",
-          "label": "Hint about correcting already inserted marks",
-          "default": "* Do not correct already inserted marks; instead, delete them and then type them again."
         }
       ]
     }

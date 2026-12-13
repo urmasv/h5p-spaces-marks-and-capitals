@@ -476,11 +476,6 @@
   padding-right: 0.04em;
 }
 
-.h5p-spaces-marks-and-capitals-rewrite-hint {
-  margin: 0.25em 0 0.75em;
-  font-style: italic;
-}
-
 
 .h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-letter,
 .h5p-spaces-marks-and-capitals-sentence.is-locked .h5p-spaces-marks-and-capitals-letter:disabled {
